@@ -1,0 +1,580 @@
+<testsuites id="" name="" tests="24" failures="11" skipped="1" errors="0" time="629.4319300000001">
+<testsuite name="clinic-journey.spec.ts" timestamp="2026-11-26T17:07:31.366Z" hostname="chromium" tests="2" failures="0" skipped="0" time="36.767" errors="0">
+<testcase name="reception → doctor → reception: full patient journey" classname="clinic-journey.spec.ts" time="30.129">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\clinic-journey-reception-→-11f99-eption-full-patient-journey-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="business rule feedback is shown to the user (BR-03 outside opening hours)" classname="clinic-journey.spec.ts" time="6.638">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\clinic-journey-business-ru-40090-R-03-outside-opening-hours--chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="roles-and-a11y.spec.ts" timestamp="2026-11-26T17:07:31.366Z" hostname="chromium" tests="10" failures="0" skipped="0" time="96.216" errors="0">
+<testcase name="rejects wrong credentials with an accessible error message" classname="roles-and-a11y.spec.ts" time="9.064">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-rejects-wro-a092c-an-accessible-error-message-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="each role only sees its own navigation" classname="roles-and-a11y.spec.ts" time="8.928">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-each-role-only-sees-its-own-navigation-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="admin sees KPIs and the audit trail of sensitive actions" classname="roles-and-a11y.spec.ts" time="22.638">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-admin-sees--3d3ad--trail-of-sensitive-actions-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="deactivating a user asks for confirmation, and cancelling changes nothing" classname="roles-and-a11y.spec.ts" time="2.974">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-deactivatin-e3932--cancelling-changes-nothing-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="&quot;Nouvel utilisateur&quot; opens an accessible modal (axe) that closes with Escape" classname="roles-and-a11y.spec.ts" time="3.731">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y--Nouvel-uti-ff4cb-axe-that-closes-with-Escape-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="patient portal: own appointments and medical record, no staff screens" classname="roles-and-a11y.spec.ts" time="3.023">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-patient-por-e23ec-cal-record-no-staff-screens-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on login" classname="roles-and-a11y.spec.ts" time="22.623">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-e4b79-critical-violation-on-login-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on dashboard" classname="roles-and-a11y.spec.ts" time="16.479">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-a5e77-ical-violation-on-dashboard-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on patients" classname="roles-and-a11y.spec.ts" time="3.568">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-4479e-tical-violation-on-patients-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on booking form" classname="roles-and-a11y.spec.ts" time="3.188">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-2858e-l-violation-on-booking-form-chromium\test-finished-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="clinic-journey.spec.ts" timestamp="2026-11-26T17:07:31.366Z" hostname="firefox" tests="2" failures="1" skipped="1" time="68.559" errors="0">
+<testcase name="reception → doctor → reception: full patient journey" classname="clinic-journey.spec.ts" time="68.559">
+<failure message="clinic-journey.spec.ts:10:5 reception → doctor → reception: full patient journey" type="FAILURE">
+<![CDATA[  [firefox] › clinic-journey.spec.ts:10:5 › reception → doctor → reception: full patient journey ───
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\clinic-journey.spec.ts:17:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\clinic-journey-reception-→-11f99-eption-full-patient-journey-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\clinic-journey-reception-→-11f99-eption-full-patient-journey-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\clinic-journey-reception-→-11f99-eption-full-patient-journey-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\clinic-journey-reception-→-11f99-eption-full-patient-journey-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\clinic-journey-reception-→-11f99-eption-full-patient-journey-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="business rule feedback is shown to the user (BR-03 outside opening hours)" classname="clinic-journey.spec.ts" time="0">
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="roles-and-a11y.spec.ts" timestamp="2026-11-26T17:07:31.366Z" hostname="firefox" tests="10" failures="10" skipped="0" time="572.3" errors="0">
+<testcase name="rejects wrong credentials with an accessible error message" classname="roles-and-a11y.spec.ts" time="70.176">
+<failure message="roles-and-a11y.spec.ts:5:5 rejects wrong credentials with an accessible error message" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:5:5 › rejects wrong credentials with an accessible error message 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       5 | test('rejects wrong credentials with an accessible error message', async ({ page }) => {
+       6 |   await page.goto('/login');
+    >  7 |   await page.getByLabel('Adresse e-mail').fill('reception@mediclinic.tn');
+         |                                           ^
+       8 |   await page.getByLabel('Mot de passe').fill('wrong-password');
+       9 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      10 |   await expect(page.getByRole('alert')).toHaveText('Invalid email or password');
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:7:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-rejects-wro-a092c-an-accessible-error-message-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-rejects-wro-a092c-an-accessible-error-message-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-rejects-wro-a092c-an-accessible-error-message-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-rejects-wro-a092c-an-accessible-error-message-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-rejects-wro-a092c-an-accessible-error-message-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="each role only sees its own navigation" classname="roles-and-a11y.spec.ts" time="60.914">
+<failure message="roles-and-a11y.spec.ts:13:5 each role only sees its own navigation" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:13:5 › each role only sees its own navigation ─────────────────
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:14:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-each-role-only-sees-its-own-navigation-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-each-role-only-sees-its-own-navigation-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-each-role-only-sees-its-own-navigation-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-each-role-only-sees-its-own-navigation-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-each-role-only-sees-its-own-navigation-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="admin sees KPIs and the audit trail of sensitive actions" classname="roles-and-a11y.spec.ts" time="63.155">
+<failure message="roles-and-a11y.spec.ts:24:5 admin sees KPIs and the audit trail of sensitive actions" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:24:5 › admin sees KPIs and the audit trail of sensitive actions 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:25:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-admin-sees--3d3ad--trail-of-sensitive-actions-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-admin-sees--3d3ad--trail-of-sensitive-actions-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-admin-sees--3d3ad--trail-of-sensitive-actions-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-admin-sees--3d3ad--trail-of-sensitive-actions-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-admin-sees--3d3ad--trail-of-sensitive-actions-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="deactivating a user asks for confirmation, and cancelling changes nothing" classname="roles-and-a11y.spec.ts" time="65.776">
+<failure message="roles-and-a11y.spec.ts:35:5 deactivating a user asks for confirmation, and cancelling changes nothing" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:35:5 › deactivating a user asks for confirmation, and cancelling changes nothing 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:36:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-deactivatin-e3932--cancelling-changes-nothing-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-deactivatin-e3932--cancelling-changes-nothing-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-deactivatin-e3932--cancelling-changes-nothing-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-deactivatin-e3932--cancelling-changes-nothing-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-deactivatin-e3932--cancelling-changes-nothing-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="&quot;Nouvel utilisateur&quot; opens an accessible modal (axe) that closes with Escape" classname="roles-and-a11y.spec.ts" time="60.97">
+<failure message="roles-and-a11y.spec.ts:51:5 &quot;Nouvel utilisateur&quot; opens an accessible modal (axe) that closes with Escape" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:51:5 › "Nouvel utilisateur" opens an accessible modal (axe) that closes with Escape 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:52:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y--Nouvel-uti-ff4cb-axe-that-closes-with-Escape-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y--Nouvel-uti-ff4cb-axe-that-closes-with-Escape-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y--Nouvel-uti-ff4cb-axe-that-closes-with-Escape-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y--Nouvel-uti-ff4cb-axe-that-closes-with-Escape-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y--Nouvel-uti-ff4cb-axe-that-closes-with-Escape-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="patient portal: own appointments and medical record, no staff screens" classname="roles-and-a11y.spec.ts" time="62.655">
+<failure message="roles-and-a11y.spec.ts:66:5 patient portal: own appointments and medical record, no staff screens" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:66:5 › patient portal: own appointments and medical record, no staff screens 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:67:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-patient-por-e23ec-cal-record-no-staff-screens-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-patient-por-e23ec-cal-record-no-staff-screens-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-patient-por-e23ec-cal-record-no-staff-screens-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-patient-por-e23ec-cal-record-no-staff-screens-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-patient-por-e23ec-cal-record-no-staff-screens-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on login" classname="roles-and-a11y.spec.ts" time="3.329">
+<failure message="roles-and-a11y.spec.ts:81:7 accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on login" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:81:7 › accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on login 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "document-title: Documents must have <title> element to aid in navigation",
+    +   "html-has-lang: <html> element must have a lang attribute",
+    + ]
+
+      85 |     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      86 |     const blocking = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    > 87 |     expect(blocking.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+         |                                                       ^
+      88 |   });
+      89 | }
+      90 |
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:87:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-accessibili-e4b79-critical-violation-on-login-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-accessibili-e4b79-critical-violation-on-login-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-accessibili-e4b79-critical-violation-on-login-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-e4b79-critical-violation-on-login-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-e4b79-critical-violation-on-login-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on dashboard" classname="roles-and-a11y.spec.ts" time="61.337">
+<failure message="roles-and-a11y.spec.ts:81:7 accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on dashboard" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:81:7 › accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on dashboard 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:82:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-accessibili-a5e77-ical-violation-on-dashboard-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-accessibili-a5e77-ical-violation-on-dashboard-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-accessibili-a5e77-ical-violation-on-dashboard-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-a5e77-ical-violation-on-dashboard-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-a5e77-ical-violation-on-dashboard-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on patients" classname="roles-and-a11y.spec.ts" time="62.762">
+<failure message="roles-and-a11y.spec.ts:81:7 accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on patients" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:81:7 › accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on patients 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:82:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-accessibili-4479e-tical-violation-on-patients-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-accessibili-4479e-tical-violation-on-patients-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-accessibili-4479e-tical-violation-on-patients-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-4479e-tical-violation-on-patients-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-4479e-tical-violation-on-patients-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on booking form" classname="roles-and-a11y.spec.ts" time="61.226">
+<failure message="roles-and-a11y.spec.ts:81:7 accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on booking form" type="FAILURE">
+<![CDATA[  [firefox] › roles-and-a11y.spec.ts:81:7 › accessibility (axe, WCAG 2.1 A/AA): no serious or critical violation on booking form 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Adresse e-mail')
+
+
+       at helpers.ts:12
+
+      10 | export async function login(page: Page, who: keyof typeof ACCOUNTS): Promise<void> {
+      11 |   await page.goto('/login');
+    > 12 |   await page.getByLabel('Adresse e-mail').fill(ACCOUNTS[who].email);
+         |                                           ^
+      13 |   await page.getByLabel('Mot de passe').fill(ACCOUNTS[who].password);
+      14 |   await page.getByRole('button', { name: 'Se connecter' }).click();
+      15 |   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+        at login (C:\Users\azizg\clinic-iso25010\tests\e2e\helpers.ts:12:43)
+        at C:\Users\azizg\clinic-iso25010\tests\e2e\roles-and-a11y.spec.ts:82:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-accessibili-2858e-l-violation-on-booking-form-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\reports\e2e\artifacts\roles-and-a11y-accessibili-2858e-l-violation-on-booking-form-firefox\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\reports\e2e\artifacts\roles-and-a11y-accessibili-2858e-l-violation-on-booking-form-firefox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-2858e-l-violation-on-booking-form-firefox\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\roles-and-a11y-accessibili-2858e-l-violation-on-booking-form-firefox\trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

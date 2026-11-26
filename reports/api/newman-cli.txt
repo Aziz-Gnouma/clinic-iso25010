@@ -1,0 +1,254 @@
+(node:23920) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+MediClinic API contract tests
+
+□ 1. Health & authentication
+└ Health check (public)
+  GET http://localhost:8080/api/health [200 OK, 1.07kB, 29ms]
+  √  status 200
+  √  responds in < 500 ms
+  √  db up
+
+└ Login as admin
+  POST http://localhost:8080/api/auth/login [200 OK, 1.52kB, 68ms]
+  √  status 200
+  √  responds in < 500 ms
+  √  JSON content type
+  √  token and profile, no password hash
+
+└ Login as receptionist
+  POST http://localhost:8080/api/auth/login [200 OK, 1.54kB, 67ms]
+  √  status 200
+  √  responds in < 500 ms
+  √  JSON content type
+  √  token and profile, no password hash
+
+└ Login as doctor
+  POST http://localhost:8080/api/auth/login [200 OK, 1.61kB, 69ms]
+  √  status 200
+  √  responds in < 500 ms
+  √  JSON content type
+  √  token and profile, no password hash
+
+└ Login as patient
+  POST http://localhost:8080/api/auth/login [200 OK, 1.61kB, 66ms]
+  √  status 200
+  √  responds in < 500 ms
+  √  JSON content type
+  √  token and profile, no password hash
+
+└ Login with wrong password → 401 generic message
+  POST http://localhost:8080/api/auth/login [401 Unauthorized, 1.1kB, 68ms]
+  √  status 401
+  √  generic message
+
+└ No token → 401
+  GET http://localhost:8080/api/patients [401 Unauthorized, 1.09kB, 3ms]
+  √  status 401
+
+└ Unknown property rejected → 400
+  POST http://localhost:8080/api/auth/login [400 Bad Request, 1.1kB, 4ms]
+  √  status 400
+
+□ 2. Patients (CRUD + search)
+└ Create patient
+  POST http://localhost:8080/api/patients [201 Created, 1.33kB, 15ms]
+  √  status 201
+  √  responds in < 500 ms
+  √  JSON content type
+  √  schema
+
+└ Duplicate CIN → 409 BR-07
+  POST http://localhost:8080/api/patients [409 Conflict, 1.11kB, 7ms]
+  √  status 409
+  √  error code BR-07
+
+└ Invalid CIN → 400
+  POST http://localhost:8080/api/patients [400 Bad Request, 1.13kB, 4ms]
+  √  status 400
+
+└ Search patients (paginated)
+  GET http://localhost:8080/api/patients?q=contract48520005&page=1&pageSize=10 [200 OK, 1.3kB, 7ms]
+  √  status 200
+  √  responds in < 500 ms
+  √  page envelope
+  √  finds the patient
+
+└ Get patient
+  GET http://localhost:8080/api/patients/cff8a6ad-ff19-424e-940e-1487313a468a [200 OK, 1.36kB, 5ms]
+  √  status 200
+  √  counts
+
+└ Update contact
+  PATCH http://localhost:8080/api/patients/cff8a6ad-ff19-424e-940e-1487313a468a/contact [204 No Content, 909B, 11ms]
+  √  status 204
+
+└ Patient role cannot list patients → 403
+  GET http://localhost:8080/api/patients [403 Forbidden, 1.12kB, 4ms]
+  √  status 403
+
+└ Receptionist cannot read medical record → 403
+  GET http://localhost:8080/api/patients/cff8a6ad-ff19-424e-940e-1487313a468a/medical-record [403 Forbidden, 1.12kB, 4ms]
+  √  status 403
+
+└ Unknown patient → 404
+  GET http://localhost:8080/api/patients/00000000-0000-4000-8000-000000000000 [404 Not Found, 1.15kB, 6ms]
+  √  status 404
+
+└ Malformed id → 400
+  GET http://localhost:8080/api/patients/not-a-uuid [400 Bad Request, 1.11kB, 3ms]
+  √  status 400
+
+□ 3. Appointments workflow
+└ Book appointment
+  POST http://localhost:8080/api/appointments [201 Created, 1.3kB, 13ms]
+  √  status 201
+  √  responds in < 500 ms
+  √  REQUESTED
+  √  30 min slot
+
+└ Same slot again → 409 (BR-01 or BR-02)
+  POST http://localhost:8080/api/appointments [409 Conflict, 1.11kB, 10ms]
+  √  status 409
+  √  rule code
+
+└ Doctor cannot confirm → 403
+  POST http://localhost:8080/api/appointments/2116690b-a1ec-40b0-883d-4c2dd7092a97/actions [403 Forbidden, 1.14kB, 4ms]
+  √  status 403
+
+└ Complete before check-in → 409 STATE_TRANSITION
+  POST http://localhost:8080/api/appointments/2116690b-a1ec-40b0-883d-4c2dd7092a97/actions [409 Conflict, 1.12kB, 6ms]
+  √  status 409
+  √  error code STATE_TRANSITION
+
+└ Confirm
+  POST http://localhost:8080/api/appointments/2116690b-a1ec-40b0-883d-4c2dd7092a97/actions [201 Created, 1.3kB, 10ms]
+  √  status 201
+  √  CONFIRMED
+
+└ Check in
+  POST http://localhost:8080/api/appointments/2116690b-a1ec-40b0-883d-4c2dd7092a97/actions [201 Created, 1.3kB, 10ms]
+  √  status 201
+
+└ Clinical note
+  POST http://localhost:8080/api/appointments/2116690b-a1ec-40b0-883d-4c2dd7092a97/notes [201 Created, 1.06kB, 13ms]
+  √  status 201
+
+└ Complete
+  POST http://localhost:8080/api/appointments/2116690b-a1ec-40b0-883d-4c2dd7092a97/actions [201 Created, 1.3kB, 10ms]
+  √  status 201
+  √  COMPLETED
+
+└ Unknown action → 400
+  POST http://localhost:8080/api/appointments/2116690b-a1ec-40b0-883d-4c2dd7092a97/actions [400 Bad Request, 1.16kB, 5ms]
+  √  status 400
+
+└ List appointments filtered by status
+  GET http://localhost:8080/api/appointments?status=COMPLETED&pageSize=5 [200 OK, 3.13kB, 8ms]
+  √  status 200
+  √  responds in < 500 ms
+  √  all COMPLETED
+
+□ 4. Prescriptions & medications
+└ Medication catalogue
+  GET http://localhost:8080/api/medications [200 OK, 3.47kB, 5ms]
+  √  status 200
+  √  non empty
+
+└ Draft prescription
+  POST http://localhost:8080/api/prescriptions [201 Created, 1.26kB, 13ms]
+  √  status 201
+  √  DRAFT
+
+└ Sign empty prescription → 422 BR-06
+  POST http://localhost:8080/api/prescriptions/fd27f2aa-d012-467c-ad4f-b95b1d3eb5f6/sign [422 Unprocessable Entity, 1.11kB, 6ms]
+  √  status 422
+  √  error code BR-06
+
+└ Add item
+  POST http://localhost:8080/api/prescriptions/fd27f2aa-d012-467c-ad4f-b95b1d3eb5f6/items [201 Created, 1.37kB, 12ms]
+  √  status 201
+  √  1 item
+
+└ Quantity 0 → 400
+  POST http://localhost:8080/api/prescriptions/fd27f2aa-d012-467c-ad4f-b95b1d3eb5f6/items [400 Bad Request, 1.11kB, 4ms]
+  √  status 400
+
+└ Sign
+  POST http://localhost:8080/api/prescriptions/fd27f2aa-d012-467c-ad4f-b95b1d3eb5f6/sign [201 Created, 1.39kB, 10ms]
+  √  status 201
+  √  SIGNED with date
+
+└ Edit after signature → 422 BR-06
+  POST http://localhost:8080/api/prescriptions/fd27f2aa-d012-467c-ad4f-b95b1d3eb5f6/items [422 Unprocessable Entity, 1.12kB, 8ms]
+  √  status 422
+  √  error code BR-06
+
+└ Dispense (reception)
+  POST http://localhost:8080/api/prescriptions/fd27f2aa-d012-467c-ad4f-b95b1d3eb5f6/dispense [201 Created, 1.39kB, 11ms]
+  √  status 201
+  √  DISPENSED
+
+└ Doctor cannot create medication → 403
+  POST http://localhost:8080/api/medications [403 Forbidden, 1.12kB, 4ms]
+  √  status 403
+
+└ Admin creates medication
+  POST http://localhost:8080/api/medications [201 Created, 1.14kB, 8ms]
+  √  status 201
+
+└ Admin updates medication
+  PATCH http://localhost:8080/api/medications/142398b1-29be-4012-92f2-f7456c112060 [200 OK, 1.17kB, 9ms]
+  √  status 200
+  √  updated
+
+└ Admin deletes medication
+  DELETE http://localhost:8080/api/medications/142398b1-29be-4012-92f2-f7456c112060 [204 No Content, 909B, 9ms]
+  √  status 204
+
+└ Deleted medication → 404
+  GET http://localhost:8080/api/medications/142398b1-29be-4012-92f2-f7456c112060 [404 Not Found, 1.16kB, 6ms]
+  √  status 404
+
+□ 5. Dashboard & audit
+└ Dashboard KPIs
+  GET http://localhost:8080/api/dashboard [200 OK, 2.64kB, 14ms]
+  √  status 200
+  √  responds in < 500 ms
+  √  shape
+
+└ Audit trail contains the signature
+  GET http://localhost:8080/api/audit-logs?action=PRESCRIPTION_SIGNED&pageSize=5 [200 OK, 2.47kB, 9ms]
+  √  status 200
+  √  our prescription audited
+
+└ Audit forbidden to reception → 403
+  GET http://localhost:8080/api/audit-logs [403 Forbidden, 1.12kB, 4ms]
+  √  status 403
+
+└ OpenAPI document available
+  GET http://localhost:8080/api/docs-json [200 OK, 17.62kB, 3ms]
+  √  status 200
+  √  OpenAPI 3
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               45 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               45 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                3 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               89 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 4.4s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 31.7kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 14ms [min: 3ms, max: 69ms, s.d.: 19ms] │
+└───────────────────────────────────────────────────────────────┘

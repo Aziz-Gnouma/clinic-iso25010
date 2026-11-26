@@ -1,0 +1,42 @@
+     █ setup
+
+       ✓ login 200
+
+     █ reception: search and open a patient
+
+       ✓ search 200
+       ✓ detail 200
+
+     █ reception: appointment list
+
+       ✓ appointments 200
+
+     █ doctor: dashboard
+
+       ✓ dashboard 200
+
+     █ reception: register a patient (write)
+
+       ✓ create 201
+
+   ✓ checks..........................: 100.00% ✓ 6637      ✗ 0   
+     data_received...................: 26 MB   298 kB/s
+     data_sent.......................: 3.3 MB  38 kB/s
+     group_duration..................: avg=24.25ms  min=5.38ms  med=19.54ms  max=97ms     p(90)=46.74ms p(95)=56.46ms 
+     http_req_blocked................: avg=8.22µs   min=1.47µs  med=5.54µs   max=1.17ms   p(90)=10.06µs p(95)=12.37µs 
+     http_req_connecting.............: avg=1.29µs   min=0s      med=0s       max=665.57µs p(90)=0s      p(95)=0s      
+   ✓ http_req_duration...............: avg=19.19ms  min=3.05ms  med=15.42ms  max=137.75ms p(90)=38.35ms p(95)=47.07ms 
+     ✓ { endpoint:create_patient }...: avg=30.1ms   min=9.87ms  med=26.75ms  max=96.72ms  p(90)=50.69ms p(95)=58.81ms 
+     ✓ { endpoint:dashboard }........: avg=17.65ms  min=5.27ms  med=15.36ms  max=62.46ms  p(90)=30.78ms p(95)=35.44ms 
+     ✓ { endpoint:search }...........: avg=12.43ms  min=3.33ms  med=8.99ms   max=56.34ms  p(90)=26.06ms p(95)=32.73ms 
+       { expected_response:true }....: avg=19.19ms  min=3.05ms  med=15.42ms  max=137.75ms p(90)=38.35ms p(95)=47.07ms 
+   ✓ http_req_failed.................: 0.00%   ✓ 0         ✗ 6637
+     http_req_receiving..............: avg=142.18µs min=22.95µs med=121.31µs max=1.47ms   p(90)=222.7µs p(95)=272.65µs
+     http_req_sending................: avg=35.29µs  min=5.2µs   med=23.34µs  max=1.07ms   p(90)=71.76µs p(95)=93.67µs 
+     http_req_tls_handshaking........: avg=0s       min=0s      med=0s       max=0s       p(90)=0s      p(95)=0s      
+     http_req_waiting................: avg=19.01ms  min=2.93ms  med=15.23ms  max=137.41ms p(90)=38.15ms p(95)=46.94ms 
+     http_reqs.......................: 6637    76.891054/s
+     iteration_duration..............: avg=1.09s    min=1.03s   med=1.08s    max=1.23s    p(90)=1.17s   p(95)=1.18s   
+     iterations......................: 1327    15.373577/s
+     vus.............................: 1       min=0       max=20
+     vus_max.........................: 20      min=20      max=20

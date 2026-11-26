@@ -1,0 +1,369 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "name": "setup",
+        "path": "::setup",
+        "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+        "groups": [],
+        "checks": [
+            {
+              "fails": 0,
+              "name": "login 200",
+              "path": "::setup::login 200",
+              "id": "647055af8ffe21e58084ae4b140cdda0",
+              "passes": 2
+            }
+          ]
+      },
+      {
+        "name": "reception: search and open a patient",
+        "path": "::reception: search and open a patient",
+        "id": "e80e5f4fa0913450a963ddcd2c006cc9",
+        "groups": [],
+        "checks": [
+            {
+              "id": "fab3f20ef8a207ed5431d90446672bcd",
+              "passes": 1327,
+              "fails": 0,
+              "name": "search 200",
+              "path": "::reception: search and open a patient::search 200"
+            },
+            {
+              "name": "detail 200",
+              "path": "::reception: search and open a patient::detail 200",
+              "id": "95261ca08cdba1ef2e966c616cb01823",
+              "passes": 1327,
+              "fails": 0
+            }
+          ]
+      },
+      {
+        "name": "reception: appointment list",
+        "path": "::reception: appointment list",
+        "id": "9ed176e4765abf8c1c60853490a8819e",
+        "groups": [],
+        "checks": [
+            {
+              "name": "appointments 200",
+              "path": "::reception: appointment list::appointments 200",
+              "id": "cda239ba42bb1e79766d37cc075573a5",
+              "passes": 1327,
+              "fails": 0
+            }
+          ]
+      },
+      {
+        "name": "doctor: dashboard",
+        "path": "::doctor: dashboard",
+        "id": "e8244f070910204a9db2c0a938a91f97",
+        "groups": [],
+        "checks": [
+            {
+              "fails": 0,
+              "name": "dashboard 200",
+              "path": "::doctor: dashboard::dashboard 200",
+              "id": "5314ca29f5311382241d7d0abef9ceb5",
+              "passes": 1327
+            }
+          ]
+      },
+      {
+        "name": "reception: register a patient (write)",
+        "path": "::reception: register a patient (write)",
+        "id": "b9f00cb90ad3b1d974277034d1dbf78d",
+        "groups": [],
+        "checks": [
+            {
+              "name": "create 201",
+              "path": "::reception: register a patient (write)::create 201",
+              "id": "17dbae2d86e446c8f933b99948835de9",
+              "passes": 1327,
+              "fails": 0
+            }
+          ]
+      }
+    ],
+    "checks": []
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 86316.933078
+  },
+  "metrics": {
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 19.01840358957361,
+        "min": 2.932066,
+        "med": 15.237244,
+        "max": 137.412149,
+        "p(90)": 38.154129200000014,
+        "p(95)": 46.94255099999999
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 0,
+        "max": 20
+      }
+    },
+    "http_req_duration{endpoint:search}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 12.439938044461195,
+        "min": 3.330573,
+        "med": 8.999297,
+        "max": 56.34598,
+        "p(90)": 26.069918000000005,
+        "p(95)": 32.737413000000004
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1097.7914992042204,
+        "min": 1031.924903,
+        "med": 1082.640671,
+        "max": 1237.743403,
+        "p(90)": 1171.5321534,
+        "p(95)": 1189.8388209
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 20,
+        "min": 20,
+        "max": 20
+      }
+    },
+    "http_req_sending": {
+      "values": {
+        "p(90)": 0.07176479999999999,
+        "p(95)": 0.09367899999999997,
+        "avg": 0.03529196429109537,
+        "min": 0.005208,
+        "med": 0.023347,
+        "max": 1.070496
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 25708834,
+        "rate": 297842.3014261674
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.1421890702124451,
+        "min": 0.022958,
+        "med": 0.121317,
+        "max": 1.476053,
+        "p(90)": 0.2227022000000001,
+        "p(95)": 0.27265959999999995
+      }
+    },
+    "http_req_duration{endpoint:dashboard}": {
+      "contains": "time",
+      "values": {
+        "avg": 17.655876643556915,
+        "min": 5.278412,
+        "med": 15.362622,
+        "max": 62.465579,
+        "p(90)": 30.785395600000005,
+        "p(95)": 35.442722700000004
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_duration{endpoint:create_patient}": {
+      "values": {
+        "avg": 30.106124676714394,
+        "min": 9.871414,
+        "med": 26.753522,
+        "max": 96.726478,
+        "p(90)": 50.6966412,
+        "p(95)": 58.813449600000006
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "group_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 24.255582928975183,
+        "min": 5.389544,
+        "med": 19.546712,
+        "max": 97.003741,
+        "p(90)": 46.745851500000015,
+        "p(95)": 56.46782559999999
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 6637
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.0012985889709205968,
+        "min": 0,
+        "med": 0,
+        "max": 0.665572,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "iterations": {
+      "values": {
+        "count": 1327,
+        "rate": 15.373576802142182
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 6637,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 15.422544,
+        "max": 137.754944,
+        "p(90)": 38.35841800000002,
+        "p(95)": 47.07595259999999,
+        "avg": 19.19588462407714,
+        "min": 3.052852
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 19.19588462407714,
+        "min": 3.052852,
+        "med": 15.422544,
+        "max": 137.754944,
+        "p(90)": 38.35841800000002,
+        "p(95)": 47.07595259999999
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 6637,
+        "rate": 76.89105443543154
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0.0123714,
+        "avg": 0.008224558987494333,
+        "min": 0.001476,
+        "med": 0.005541,
+        "max": 1.17072,
+        "p(90)": 0.010068400000000002
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 3269297,
+        "rate": 37875.50001395104
+      }
+    }
+  },
+  "setup_data": {
+    "reception": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzYjU4YjNmYi0wNWE5LTQwYjktOGNkZS1iY2JiYTBiNDU1MWMiLCJyb2xlIjoiUkVDRVBUSU9OSVNUIiwiZG9jdG9ySWQiOm51bGwsInBhdGllbnRJZCI6bnVsbCwiaWF0IjoxNzk1NzEzNDgyLCJleHAiOjE3OTU3MTUyODIsImlzcyI6Im1lZGljbGluaWMtYXBpIn0.IFh0B6qlLT2Ny0A_8u9yxy04VkdoDomxYm6hMlHScFc",
+    "doctor": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmYzFjZThmMS05ZDYyLTRiOTAtYjRjYi0zNjgzMmQ2ZjM0NTQiLCJyb2xlIjoiRE9DVE9SIiwiZG9jdG9ySWQiOiIyZjg2NmU1Mi05NDYyLTRmYzgtODU0MS1kZmQwNzJmMDMwYzEiLCJwYXRpZW50SWQiOm51bGwsImlhdCI6MTc5NTcxMzQ4MiwiZXhwIjoxNzk1NzE1MjgyLCJpc3MiOiJtZWRpY2xpbmljLWFwaSJ9.5f8cN2hAFg12Eq22oSMCYyKsntaIYuaWlkNsAYLSKXA"
+  }
+}

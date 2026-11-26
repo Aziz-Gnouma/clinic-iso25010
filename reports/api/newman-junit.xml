@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="MediClinic API contract tests" tests="45" time="1.915">
+  <testsuite name="1. Health &amp; authentication / Health check (public)" id="56a1dfa1-797f-4894-80d7-6c43022de014" timestamp="2026-11-26T17:07:15.598Z" tests="3" failures="0" errors="0" time="0.135">
+    <testcase name="status 200" time="0.135" classname="1HealthAmpAuthenticationHealthCheckPublic"/>
+    <testcase name="responds in &lt; 500 ms" time="0.135" classname="1HealthAmpAuthenticationHealthCheckPublic"/>
+    <testcase name="db up" time="0.135" classname="1HealthAmpAuthenticationHealthCheckPublic"/>
+  </testsuite>
+  <testsuite name="1. Health &amp; authentication / Login as admin" id="b42cc573-db2b-4ec5-a450-8fae0e3288c5" timestamp="2026-11-26T17:07:15.598Z" tests="4" failures="0" errors="0" time="0.213">
+    <testcase name="status 200" time="0.213" classname="1HealthAmpAuthenticationLoginAsAdmin"/>
+    <testcase name="responds in &lt; 500 ms" time="0.213" classname="1HealthAmpAuthenticationLoginAsAdmin"/>
+    <testcase name="JSON content type" time="0.213" classname="1HealthAmpAuthenticationLoginAsAdmin"/>
+    <testcase name="token and profile, no password hash" time="0.213" classname="1HealthAmpAuthenticationLoginAsAdmin"/>
+  </testsuite>
+  <testsuite name="1. Health &amp; authentication / Login as receptionist" id="5669a9a8-b036-4b16-82de-37c62ccd71ac" timestamp="2026-11-26T17:07:15.598Z" tests="4" failures="0" errors="0" time="0.133">
+    <testcase name="status 200" time="0.133" classname="1HealthAmpAuthenticationLoginAsReceptionist"/>
+    <testcase name="responds in &lt; 500 ms" time="0.133" classname="1HealthAmpAuthenticationLoginAsReceptionist"/>
+    <testcase name="JSON content type" time="0.133" classname="1HealthAmpAuthenticationLoginAsReceptionist"/>
+    <testcase name="token and profile, no password hash" time="0.133" classname="1HealthAmpAuthenticationLoginAsReceptionist"/>
+  </testsuite>
+  <testsuite name="1. Health &amp; authentication / Login as doctor" id="f433e129-18ce-4810-8463-39e66eef367b" timestamp="2026-11-26T17:07:15.598Z" tests="4" failures="0" errors="0" time="0.134">
+    <testcase name="status 200" time="0.134" classname="1HealthAmpAuthenticationLoginAsDoctor"/>
+    <testcase name="responds in &lt; 500 ms" time="0.134" classname="1HealthAmpAuthenticationLoginAsDoctor"/>
+    <testcase name="JSON content type" time="0.134" classname="1HealthAmpAuthenticationLoginAsDoctor"/>
+    <testcase name="token and profile, no password hash" time="0.134" classname="1HealthAmpAuthenticationLoginAsDoctor"/>
+  </testsuite>
+  <testsuite name="1. Health &amp; authentication / Login as patient" id="18be2975-13f1-4420-99db-6ad60ddcca76" timestamp="2026-11-26T17:07:15.598Z" tests="4" failures="0" errors="0" time="0.132">
+    <testcase name="status 200" time="0.132" classname="1HealthAmpAuthenticationLoginAsPatient"/>
+    <testcase name="responds in &lt; 500 ms" time="0.132" classname="1HealthAmpAuthenticationLoginAsPatient"/>
+    <testcase name="JSON content type" time="0.132" classname="1HealthAmpAuthenticationLoginAsPatient"/>
+    <testcase name="token and profile, no password hash" time="0.132" classname="1HealthAmpAuthenticationLoginAsPatient"/>
+  </testsuite>
+  <testsuite name="1. Health &amp; authentication / Login with wrong password → 401 generic message" id="b6c6cf2a-4caf-4cf7-a8c2-1c3b86201112" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.131">
+    <testcase name="status 401" time="0.131" classname="1HealthAmpAuthenticationLoginWithWrongPassword401GenericMessage"/>
+    <testcase name="generic message" time="0.131" classname="1HealthAmpAuthenticationLoginWithWrongPassword401GenericMessage"/>
+  </testsuite>
+  <testsuite name="1. Health &amp; authentication / No token → 401" id="55d3a3f6-5129-46df-966e-d9664a38b563" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="status 401" time="0.012" classname="1HealthAmpAuthenticationNoToken401"/>
+  </testsuite>
+  <testsuite name="1. Health &amp; authentication / Unknown property rejected → 400" id="b68dca3d-0870-44a2-88e0-aa57d4c4f43a" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="status 400" time="0.011" classname="1HealthAmpAuthenticationUnknownPropertyRejected400"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Create patient" id="a548d6b2-7328-4155-b318-2ef939d0474b" timestamp="2026-11-26T17:07:15.598Z" tests="4" failures="0" errors="0" time="0.076">
+    <testcase name="status 201" time="0.076" classname="2PatientsCrudSearchCreatePatient"/>
+    <testcase name="responds in &lt; 500 ms" time="0.076" classname="2PatientsCrudSearchCreatePatient"/>
+    <testcase name="JSON content type" time="0.076" classname="2PatientsCrudSearchCreatePatient"/>
+    <testcase name="schema" time="0.076" classname="2PatientsCrudSearchCreatePatient"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Duplicate CIN → 409 BR-07" id="0edade8c-2ec8-4974-9afd-80c164d72adf" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.026">
+    <testcase name="status 409" time="0.026" classname="2PatientsCrudSearchDuplicateCin409Br07"/>
+    <testcase name="error code BR-07" time="0.026" classname="2PatientsCrudSearchDuplicateCin409Br07"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Invalid CIN → 400" id="15dbcfea-a8b4-4850-95aa-fb8bb039c40e" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.016">
+    <testcase name="status 400" time="0.016" classname="2PatientsCrudSearchInvalidCin400"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Search patients (paginated)" id="bc7df801-9ddd-4515-94be-f41d5e54c5c0" timestamp="2026-11-26T17:07:15.598Z" tests="4" failures="0" errors="0" time="0.048">
+    <testcase name="status 200" time="0.048" classname="2PatientsCrudSearchSearchPatientsPaginated"/>
+    <testcase name="responds in &lt; 500 ms" time="0.048" classname="2PatientsCrudSearchSearchPatientsPaginated"/>
+    <testcase name="page envelope" time="0.048" classname="2PatientsCrudSearchSearchPatientsPaginated"/>
+    <testcase name="finds the patient" time="0.048" classname="2PatientsCrudSearchSearchPatientsPaginated"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Get patient" id="1c195a28-6b8d-4459-9a1d-a9f33f0415e7" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.029">
+    <testcase name="status 200" time="0.029" classname="2PatientsCrudSearchGetPatient"/>
+    <testcase name="counts" time="0.029" classname="2PatientsCrudSearchGetPatient"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Update contact" id="45cb0c70-1c0a-4fdf-b616-591ca1004fc4" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.044">
+    <testcase name="status 204" time="0.044" classname="2PatientsCrudSearchUpdateContact"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Patient role cannot list patients → 403" id="88f1b579-940f-4650-b2ea-0a8cab726890" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.013">
+    <testcase name="status 403" time="0.013" classname="2PatientsCrudSearchPatientRoleCannotListPatients403"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Receptionist cannot read medical record → 403" id="fc97557e-fb5b-4b8e-a69b-ac34221324de" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="status 403" time="0.012" classname="2PatientsCrudSearchReceptionistCannotReadMedicalRecord403"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Unknown patient → 404" id="9e57fd93-02e5-4d41-bae9-45c6ce00a054" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.018">
+    <testcase name="status 404" time="0.018" classname="2PatientsCrudSearchUnknownPatient404"/>
+  </testsuite>
+  <testsuite name="2. Patients (CRUD + search) / Malformed id → 400" id="9f7eaa06-741e-46a8-8854-0af7132f7c5a" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.013">
+    <testcase name="status 400" time="0.013" classname="2PatientsCrudSearchMalformedId400"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Book appointment" id="2197e120-afb9-4101-8315-0892b991eb5c" timestamp="2026-11-26T17:07:15.598Z" tests="4" failures="0" errors="0" time="0.072">
+    <testcase name="status 201" time="0.072" classname="3AppointmentsWorkflowBookAppointment"/>
+    <testcase name="responds in &lt; 500 ms" time="0.072" classname="3AppointmentsWorkflowBookAppointment"/>
+    <testcase name="REQUESTED" time="0.072" classname="3AppointmentsWorkflowBookAppointment"/>
+    <testcase name="30 min slot" time="0.072" classname="3AppointmentsWorkflowBookAppointment"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Same slot again → 409 (BR-01 or BR-02)" id="9870317a-caff-4ec8-b1d7-ade8ae72b15a" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.026">
+    <testcase name="status 409" time="0.026" classname="3AppointmentsWorkflowSameSlotAgain409Br01OrBr02"/>
+    <testcase name="rule code" time="0.026" classname="3AppointmentsWorkflowSameSlotAgain409Br01OrBr02"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Doctor cannot confirm → 403" id="57148e0f-d4f8-47c7-80f7-d8a6f9929e87" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="status 403" time="0.012" classname="3AppointmentsWorkflowDoctorCannotConfirm403"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Complete before check-in → 409 STATE_TRANSITION" id="bc6be4d7-2437-4508-b94c-548e9af0b8d6" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="status 409" time="0.018" classname="3AppointmentsWorkflowCompleteBeforeCheckIn409StateTransition"/>
+    <testcase name="error code STATE_TRANSITION" time="0.018" classname="3AppointmentsWorkflowCompleteBeforeCheckIn409StateTransition"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Confirm" id="3871f35c-ee24-480f-ac72-3ec49232a2dd" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.028">
+    <testcase name="status 201" time="0.028" classname="3AppointmentsWorkflowConfirm"/>
+    <testcase name="CONFIRMED" time="0.028" classname="3AppointmentsWorkflowConfirm"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Check in" id="155db24c-aec8-4f6e-b6ee-ed9722e65216" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.021">
+    <testcase name="status 201" time="0.021" classname="3AppointmentsWorkflowCheckIn"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Clinical note" id="e8a3f77c-0ce7-4403-b676-ae6fd41fa4eb" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.025">
+    <testcase name="status 201" time="0.025" classname="3AppointmentsWorkflowClinicalNote"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Complete" id="c79a2862-57f4-4775-9158-d8d585b6aa10" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.023">
+    <testcase name="status 201" time="0.023" classname="3AppointmentsWorkflowComplete"/>
+    <testcase name="COMPLETED" time="0.023" classname="3AppointmentsWorkflowComplete"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / Unknown action → 400" id="86d3ce09-5be8-4253-8c79-bd2ae63519d3" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="status 400" time="0.011" classname="3AppointmentsWorkflowUnknownAction400"/>
+  </testsuite>
+  <testsuite name="3. Appointments workflow / List appointments filtered by status" id="6b07d44d-99fe-4871-92b5-9392397827ea" timestamp="2026-11-26T17:07:15.598Z" tests="3" failures="0" errors="0" time="0.032">
+    <testcase name="status 200" time="0.032" classname="3AppointmentsWorkflowListAppointmentsFilteredByStatus"/>
+    <testcase name="responds in &lt; 500 ms" time="0.032" classname="3AppointmentsWorkflowListAppointmentsFilteredByStatus"/>
+    <testcase name="all COMPLETED" time="0.032" classname="3AppointmentsWorkflowListAppointmentsFilteredByStatus"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Medication catalogue" id="5b627b17-362a-4539-82fa-036efe097336" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="status 200" time="0.018" classname="4PrescriptionsAmpMedicationsMedicationCatalogue"/>
+    <testcase name="non empty" time="0.018" classname="4PrescriptionsAmpMedicationsMedicationCatalogue"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Draft prescription" id="505342b7-8536-4eea-ba61-f33868f26239" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.035">
+    <testcase name="status 201" time="0.035" classname="4PrescriptionsAmpMedicationsDraftPrescription"/>
+    <testcase name="DRAFT" time="0.035" classname="4PrescriptionsAmpMedicationsDraftPrescription"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Sign empty prescription → 422 BR-06" id="c7e5ae83-a5aa-456a-92cd-38854fb4fe12" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="status 422" time="0.015" classname="4PrescriptionsAmpMedicationsSignEmptyPrescription422Br06"/>
+    <testcase name="error code BR-06" time="0.015" classname="4PrescriptionsAmpMedicationsSignEmptyPrescription422Br06"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Add item" id="e3f22f0d-f871-4f30-8f09-f5ef634edf3a" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.044">
+    <testcase name="status 201" time="0.044" classname="4PrescriptionsAmpMedicationsAddItem"/>
+    <testcase name="1 item" time="0.044" classname="4PrescriptionsAmpMedicationsAddItem"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Quantity 0 → 400" id="89d24033-ca31-4d01-95db-3cc9b4998d8c" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="status 400" time="0.008" classname="4PrescriptionsAmpMedicationsQuantity0400"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Sign" id="0bb53e40-cb15-42fe-bac0-7d85cd31d56f" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.031">
+    <testcase name="status 201" time="0.031" classname="4PrescriptionsAmpMedicationsSign"/>
+    <testcase name="SIGNED with date" time="0.031" classname="4PrescriptionsAmpMedicationsSign"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Edit after signature → 422 BR-06" id="9cb17930-d0d5-4a70-84db-dd600d392fca" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.023">
+    <testcase name="status 422" time="0.023" classname="4PrescriptionsAmpMedicationsEditAfterSignature422Br06"/>
+    <testcase name="error code BR-06" time="0.023" classname="4PrescriptionsAmpMedicationsEditAfterSignature422Br06"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Dispense (reception)" id="e3d415b4-7b66-46bf-9a6f-5f369e14b428" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.034">
+    <testcase name="status 201" time="0.034" classname="4PrescriptionsAmpMedicationsDispenseReception"/>
+    <testcase name="DISPENSED" time="0.034" classname="4PrescriptionsAmpMedicationsDispenseReception"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Doctor cannot create medication → 403" id="03e0ae4a-1045-4a02-a621-f03149fb5a38" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.011">
+    <testcase name="status 403" time="0.011" classname="4PrescriptionsAmpMedicationsDoctorCannotCreateMedication403"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Admin creates medication" id="4c082598-b87a-456f-ac5e-97499daca77b" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.025">
+    <testcase name="status 201" time="0.025" classname="4PrescriptionsAmpMedicationsAdminCreatesMedication"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Admin updates medication" id="d15f70a7-e5c8-4324-addd-4475ff99989b" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.025">
+    <testcase name="status 200" time="0.025" classname="4PrescriptionsAmpMedicationsAdminUpdatesMedication"/>
+    <testcase name="updated" time="0.025" classname="4PrescriptionsAmpMedicationsAdminUpdatesMedication"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Admin deletes medication" id="94d40655-32d7-4b92-bae3-8f9286d7024f" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.022">
+    <testcase name="status 204" time="0.022" classname="4PrescriptionsAmpMedicationsAdminDeletesMedication"/>
+  </testsuite>
+  <testsuite name="4. Prescriptions &amp; medications / Deleted medication → 404" id="25d8fb71-138d-4362-8eb2-c91f0452892e" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="status 404" time="0.012" classname="4PrescriptionsAmpMedicationsDeletedMedication404"/>
+  </testsuite>
+  <testsuite name="5. Dashboard &amp; audit / Dashboard KPIs" id="2705b40a-ef57-46d5-a8d4-693950a801fe" timestamp="2026-11-26T17:07:15.598Z" tests="3" failures="0" errors="0" time="0.036">
+    <testcase name="status 200" time="0.036" classname="5DashboardAmpAuditDashboardKpIs"/>
+    <testcase name="responds in &lt; 500 ms" time="0.036" classname="5DashboardAmpAuditDashboardKpIs"/>
+    <testcase name="shape" time="0.036" classname="5DashboardAmpAuditDashboardKpIs"/>
+  </testsuite>
+  <testsuite name="5. Dashboard &amp; audit / Audit trail contains the signature" id="b3345067-ba15-4fca-bce5-04d7a2ea33a8" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.021">
+    <testcase name="status 200" time="0.021" classname="5DashboardAmpAuditAuditTrailContainsTheSignature"/>
+    <testcase name="our prescription audited" time="0.021" classname="5DashboardAmpAuditAuditTrailContainsTheSignature"/>
+  </testsuite>
+  <testsuite name="5. Dashboard &amp; audit / Audit forbidden to reception → 403" id="59e821ae-e607-483c-926f-c270a8ff3622" timestamp="2026-11-26T17:07:15.598Z" tests="1" failures="0" errors="0" time="0.010">
+    <testcase name="status 403" time="0.010" classname="5DashboardAmpAuditAuditForbiddenToReception403"/>
+  </testsuite>
+  <testsuite name="5. Dashboard &amp; audit / OpenAPI document available" id="b9608ae0-c3e6-4834-89ca-fa7bc8d4e9a8" timestamp="2026-11-26T17:07:15.598Z" tests="2" failures="0" errors="0" time="0.081">
+    <testcase name="status 200" time="0.081" classname="5DashboardAmpAuditOpenApiDocumentAvailable"/>
+    <testcase name="OpenAPI 3" time="0.081" classname="5DashboardAmpAuditOpenApiDocumentAvailable"/>
+  </testsuite>
+</testsuites>
