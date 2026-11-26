@@ -1,0 +1,66 @@
+name: mediclinic
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mediclinic
+      POSTGRES_USER: mediclinic
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-mediclinic_dev_pwd}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mediclinic -d mediclinic"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: ./backend
+      target: migrator
+    environment:
+      DATABASE_URL: postgresql://mediclinic:${DB_PASSWORD:-mediclinic_dev_pwd}@db:5432/mediclinic?schema=public
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: ./backend
+      target: runtime
+    environment:
+      DATABASE_URL: postgresql://mediclinic:${DB_PASSWORD:-mediclinic_dev_pwd}@db:5432/mediclinic?schema=public
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set (see .env.example)}
+      JWT_TTL: ${JWT_TTL:-30m}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-20}
+      API_RATE_LIMIT: ${API_RATE_LIMIT:-3000}
+      NODE_ENV: production
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  db-data:
