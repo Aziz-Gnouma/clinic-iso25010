@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  DOCTOR
+  RECEPTIONIST
+  PATIENT
+}
+
+enum AppointmentStatus {
+  REQUESTED
+  CONFIRMED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum PrescriptionStatus {
+  DRAFT
+  SIGNED
+  DISPENSED
+  CANCELLED
+}
+
+model User {
+  id               String    @id @db.Uuid
+  email            String    @unique
+  passwordHash     String
+  fullName         String
+  role             Role
+  isActive         Boolean   @default(true)
+  failedLoginCount Int       @default(0)
+  lockedUntil      DateTime? @db.Timestamptz(3)
+  createdAt        DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @db.Timestamptz(3)
+  doctor           Doctor?
+  patient          Patient?
+  auditLogs        AuditLog[]
+}
+
+model Specialty {
+  id      String            @id @db.Uuid
+  name    String            @unique
+  doctors DoctorSpecialty[]
+}
+
+model Doctor {
+  id            String             @id @db.Uuid
+  userId        String             @unique @db.Uuid
+  licenseNumber String             @unique
+  user          User               @relation(fields: [userId], references: [id], onDelete: Restrict)
+  specialties   DoctorSpecialty[]
+  appointments  Appointment[]
+  prescriptions Prescription[]
+  notes         ConsultationNote[]
+}
+
+/// N-N Doctor <-> Specialty
+model DoctorSpecialty {
+  doctorId    String    @db.Uuid
+  specialtyId String    @db.Uuid
+  doctor      Doctor    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  specialty   Specialty @relation(fields: [specialtyId], references: [id], onDelete: Restrict)
+
+  @@id([doctorId, specialtyId])
+}
+
+model Patient {
+  id            String         @id @db.Uuid
+  nationalId    String         @unique
+  firstName     String
+  lastName      String
+  email         String         @unique
+  phone         String
+  birthDate     DateTime       @db.Date
+  userId        String?        @unique @db.Uuid
+  user          User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt     DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @db.Timestamptz(3)
+  appointments  Appointment[]
+  prescriptions Prescription[]
+
+  @@index([lastName, firstName])
+}
+
+model Appointment {
+  id                 String             @id @db.Uuid
+  patientId          String             @db.Uuid
+  doctorId           String             @db.Uuid
+  startAt            DateTime           @db.Timestamptz(3)
+  endAt              DateTime           @db.Timestamptz(3)
+  reason             String
+  status             AppointmentStatus
+  cancellationReason String?
+  createdAt          DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @db.Timestamptz(3)
+  patient            Patient            @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  doctor             Doctor             @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+  prescriptions      Prescription[]
+  notes              ConsultationNote[]
+
+  @@index([doctorId, startAt])
+  @@index([patientId, startAt])
+  @@index([status, startAt])
+}
+
+model ConsultationNote {
+  id            String      @id @db.Uuid
+  appointmentId String      @db.Uuid
+  doctorId      String      @db.Uuid
+  content       String
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  doctor        Doctor      @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+
+  @@index([appointmentId])
+}
+
+model Medication {
+  id       String             @id @db.Uuid
+  name     String             @unique
+  form     String
+  strength String
+  isActive Boolean            @default(true)
+  items    PrescriptionItem[]
+}
+
+model Prescription {
+  id            String             @id @db.Uuid
+  appointmentId String             @db.Uuid
+  patientId     String             @db.Uuid
+  doctorId      String             @db.Uuid
+  status        PrescriptionStatus
+  signedAt      DateTime?          @db.Timestamptz(3)
+  createdAt     DateTime           @default(now()) @db.Timestamptz(3)
+  appointment   Appointment        @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  patient       Patient            @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  doctor        Doctor             @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+  items         PrescriptionItem[]
+
+  @@index([patientId])
+  @@index([doctorId])
+}
+
+/// N-N Prescription <-> Medication, with posology
+model PrescriptionItem {
+  prescriptionId String       @db.Uuid
+  medicationId   String       @db.Uuid
+  dosage         String
+  quantity       Int
+  durationDays   Int
+  prescription   Prescription @relation(fields: [prescriptionId], references: [id], onDelete: Cascade)
+  medication     Medication   @relation(fields: [medicationId], references: [id], onDelete: Restrict)
+
+  @@id([prescriptionId, medicationId])
+}
+
+/// Append-only: the application never updates or deletes rows (enforced by a DB trigger).
+model AuditLog {
+  id         String   @id @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String
+  entityType String
+  entityId   String
+  details    Json?
+  at         DateTime @db.Timestamptz(3)
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([at])
+  @@index([actorId])
+  @@index([action])
+}
