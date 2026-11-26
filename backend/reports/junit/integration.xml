@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="48" failures="0" errors="0" time="37.061">
+  <testsuite name="Clinical workflow (API ↔ database)" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:37" time="21.927" tests="9">
+    <testcase classname="Clinical workflow (API ↔ database) runs booking → confirm → check-in → note → complete → prescription → sign → dispense, fully audited" name="Clinical workflow (API ↔ database) runs booking → confirm → check-in → note → complete → prescription → sign → dispense, fully audited" time="0.354">
+    </testcase>
+    <testcase classname="Clinical workflow (API ↔ database) BR-01 under concurrency: 10 simultaneous bookings of one slot → exactly one succeeds (DB exclusion constraint)" name="Clinical workflow (API ↔ database) BR-01 under concurrency: 10 simultaneous bookings of one slot → exactly one succeeds (DB exclusion constraint)" time="0.095">
+    </testcase>
+    <testcase classname="Clinical workflow (API ↔ database) rejects BR-03 outside opening hours" name="Clinical workflow (API ↔ database) rejects BR-03 outside opening hours" time="0.023">
+    </testcase>
+    <testcase classname="Clinical workflow (API ↔ database) rejects BR-03 misaligned start" name="Clinical workflow (API ↔ database) rejects BR-03 misaligned start" time="0.011">
+    </testcase>
+    <testcase classname="Clinical workflow (API ↔ database) BR-04 refuses a late cancellation by the patient but accepts it from reception" name="Clinical workflow (API ↔ database) BR-04 refuses a late cancellation by the patient but accepts it from reception" time="0.065">
+    </testcase>
+    <testcase classname="Clinical workflow (API ↔ database) BR-07 rejects a duplicate national ID with 409" name="Clinical workflow (API ↔ database) BR-07 rejects a duplicate national ID with 409" time="0.016">
+    </testcase>
+    <testcase classname="Clinical workflow (API ↔ database) BR-05/BR-06/STATE_TRANSITION are reported with their rule code" name="Clinical workflow (API ↔ database) BR-05/BR-06/STATE_TRANSITION are reported with their rule code" time="0.06">
+    </testcase>
+    <testcase classname="Clinical workflow (API ↔ database) searches patients by name fragment, escapes LIKE wildcards and paginates" name="Clinical workflow (API ↔ database) searches patients by name fragment, escapes LIKE wildcards and paginates" time="0.041">
+    </testcase>
+    <testcase classname="Clinical workflow (API ↔ database) computes dashboard aggregates consistent with the data" name="Clinical workflow (API ↔ database) computes dashboard aggregates consistent with the data" time="0.022">
+    </testcase>
+  </testsuite>
+  <testsuite name="Authentication &amp; HTTP security (ISO 25010 §6.6)" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:59" time="4.15" tests="10">
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) issues a JWT on valid credentials and resolves the actor" name="Authentication &amp; HTTP security (ISO 25010 §6.6) issues a JWT on valid credentials and resolves the actor" time="0.118">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) returns the same 401 for unknown user and wrong password (no user enumeration)" name="Authentication &amp; HTTP security (ISO 25010 §6.6) returns the same 401 for unknown user and wrong password (no user enumeration)" time="0.295">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) SEC-01 locks the account after 5 failures, persists the lock and audits every attempt" name="Authentication &amp; HTTP security (ISO 25010 §6.6) SEC-01 locks the account after 5 failures, persists the lock and audits every attempt" time="0.527">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects a request with no token" name="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects a request with no token" time="0.015">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects a request with malformed token" name="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects a request with malformed token" time="0.038">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects a request with wrong scheme" name="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects a request with wrong scheme" time="0.013">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects a token signed with another secret and an unsigned (alg=none) token" name="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects a token signed with another secret and an unsigned (alg=none) token" time="0.027">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects unknown properties (mass assignment) and oversized bodies" name="Authentication &amp; HTTP security (ISO 25010 §6.6) rejects unknown properties (mass assignment) and oversized bodies" time="0.11">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) sends security headers and hides the framework" name="Authentication &amp; HTTP security (ISO 25010 §6.6) sends security headers and hides the framework" time="0.021">
+    </testcase>
+    <testcase classname="Authentication &amp; HTTP security (ISO 25010 §6.6) never leaks stack traces on malformed input" name="Authentication &amp; HTTP security (ISO 25010 §6.6) never leaks stack traces on malformed input" time="0.024">
+    </testcase>
+  </testsuite>
+  <testsuite name="Reliability" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:55:04" time="5.38" tests="5">
+    <testcase classname="Reliability rolls back every write of a unit of work when it fails midway (no partial data)" name="Reliability rolls back every write of a unit of work when it fails midway (no partial data)" time="0.327">
+    </testcase>
+    <testcase classname="Reliability keeps the audit trail append-only at the database level" name="Reliability keeps the audit trail append-only at the database level" time="0.13">
+    </testcase>
+    <testcase classname="Reliability BR-07 under concurrency: 5 simultaneous registrations of the same CIN → one 201, four 409" name="Reliability BR-07 under concurrency: 5 simultaneous registrations of the same CIN → one 201, four 409" time="0.436">
+    </testcase>
+    <testcase classname="Reliability refuses to delete a patient who has appointments (referential integrity) and keeps the data" name="Reliability refuses to delete a patient who has appointments (referential integrity) and keeps the data" time="0.49">
+    </testcase>
+    <testcase classname="Reliability stays healthy after a burst of invalid requests" name="Reliability stays healthy after a burst of invalid requests" time="0.348">
+    </testcase>
+  </testsuite>
+  <testsuite name="Role-based access control matrix" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:55:09" time="4.918" tests="24">
+    <testcase classname="Role-based access control matrix admin get → expected status" name="Role-based access control matrix admin get → expected status" time="0.086">
+    </testcase>
+    <testcase classname="Role-based access control matrix receptionist get → expected status" name="Role-based access control matrix receptionist get → expected status" time="0.021">
+    </testcase>
+    <testcase classname="Role-based access control matrix doctor1 get → expected status" name="Role-based access control matrix doctor1 get → expected status" time="0.016">
+    </testcase>
+    <testcase classname="Role-based access control matrix patient get → expected status" name="Role-based access control matrix patient get → expected status" time="0.013">
+    </testcase>
+    <testcase classname="Role-based access control matrix admin get → expected status" name="Role-based access control matrix admin get → expected status" time="0.028">
+    </testcase>
+    <testcase classname="Role-based access control matrix receptionist get → expected status" name="Role-based access control matrix receptionist get → expected status" time="0.014">
+    </testcase>
+    <testcase classname="Role-based access control matrix receptionist get → expected status" name="Role-based access control matrix receptionist get → expected status" time="0.023">
+    </testcase>
+    <testcase classname="Role-based access control matrix doctor1 get → expected status" name="Role-based access control matrix doctor1 get → expected status" time="0.024">
+    </testcase>
+    <testcase classname="Role-based access control matrix patient get → expected status" name="Role-based access control matrix patient get → expected status" time="0.015">
+    </testcase>
+    <testcase classname="Role-based access control matrix patient get → expected status" name="Role-based access control matrix patient get → expected status" time="0.027">
+    </testcase>
+    <testcase classname="Role-based access control matrix patient get → expected status" name="Role-based access control matrix patient get → expected status" time="0.015">
+    </testcase>
+    <testcase classname="Role-based access control matrix receptionist get → expected status" name="Role-based access control matrix receptionist get → expected status" time="0.014">
+    </testcase>
+    <testcase classname="Role-based access control matrix admin get → expected status" name="Role-based access control matrix admin get → expected status" time="0.013">
+    </testcase>
+    <testcase classname="Role-based access control matrix doctor2 get → expected status" name="Role-based access control matrix doctor2 get → expected status" time="0.021">
+    </testcase>
+    <testcase classname="Role-based access control matrix patient get → expected status" name="Role-based access control matrix patient get → expected status" time="0.045">
+    </testcase>
+    <testcase classname="Role-based access control matrix patient get → expected status" name="Role-based access control matrix patient get → expected status" time="0.012">
+    </testcase>
+    <testcase classname="Role-based access control matrix doctor1 post → expected status" name="Role-based access control matrix doctor1 post → expected status" time="0.013">
+    </testcase>
+    <testcase classname="Role-based access control matrix receptionist post → expected status" name="Role-based access control matrix receptionist post → expected status" time="0.013">
+    </testcase>
+    <testcase classname="Role-based access control matrix patient get → expected status" name="Role-based access control matrix patient get → expected status" time="0.012">
+    </testcase>
+    <testcase classname="Role-based access control matrix patient get → expected status" name="Role-based access control matrix patient get → expected status" time="0.013">
+    </testcase>
+    <testcase classname="Role-based access control matrix doctor1 get → expected status" name="Role-based access control matrix doctor1 get → expected status" time="0.084">
+    </testcase>
+    <testcase classname="Role-based access control matrix receptionist delete → expected status" name="Role-based access control matrix receptionist delete → expected status" time="0.014">
+    </testcase>
+    <testcase classname="Role-based access control matrix doctor1 delete → expected status" name="Role-based access control matrix doctor1 delete → expected status" time="0.013">
+    </testcase>
+    <testcase classname="Role-based access control matrix scopes lists: a patient only sees their own appointments, a doctor only their agenda" name="Role-based access control matrix scopes lists: a patient only sees their own appointments, a doctor only their agenda" time="0.056">
+    </testcase>
+  </testsuite>
+</testsuites>

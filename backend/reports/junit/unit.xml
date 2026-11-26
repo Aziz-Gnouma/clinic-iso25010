@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="148" failures="0" errors="0" time="14.112">
+  <testsuite name="LoginRateLimitGuard (SEC-03)" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.041" tests="2">
+    <testcase classname="LoginRateLimitGuard (SEC-03) allows 20 attempts per minute per IP, then answers 429" name="LoginRateLimitGuard (SEC-03) allows 20 attempts per minute per IP, then answers 429" time="0.023">
+    </testcase>
+    <testcase classname="LoginRateLimitGuard (SEC-03) counts each IP separately and resets after the window" name="LoginRateLimitGuard (SEC-03) counts each IP separately and resets after the window" time="0.003">
+    </testcase>
+  </testsuite>
+  <testsuite name="TimeSlot (BR-03 slot shape)" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.348" tests="11">
+    <testcase classname="TimeSlot (BR-03 slot shape) computes the end from the duration" name="TimeSlot (BR-03 slot shape) computes the end from the duration" time="0.029">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) rejects a duration of 0 minutes" name="TimeSlot (BR-03 slot shape) rejects a duration of 0 minutes" time="0.001">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) rejects a duration of 10 minutes" name="TimeSlot (BR-03 slot shape) rejects a duration of 10 minutes" time="0">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) rejects a duration of 20 minutes" name="TimeSlot (BR-03 slot shape) rejects a duration of 20 minutes" time="0.001">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) rejects a duration of 75 minutes" name="TimeSlot (BR-03 slot shape) rejects a duration of 75 minutes" time="0.001">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) rejects a duration of 30.5 minutes" name="TimeSlot (BR-03 slot shape) rejects a duration of 30.5 minutes" time="0">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) rejects a start that is not on a 15-minute boundary" name="TimeSlot (BR-03 slot shape) rejects a start that is not on a 15-minute boundary" time="0">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) rejects an invalid date" name="TimeSlot (BR-03 slot shape) rejects an invalid date" time="0.001">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) is not affected by later mutation of the input date" name="TimeSlot (BR-03 slot shape) is not affected by later mutation of the input date" time="0.001">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) overlaps treats back-to-back slots as not overlapping" name="TimeSlot (BR-03 slot shape) overlaps treats back-to-back slots as not overlapping" time="0">
+    </testcase>
+    <testcase classname="TimeSlot (BR-03 slot shape) overlaps detects partial and full overlap in both directions" name="TimeSlot (BR-03 slot shape) overlaps detects partial and full overlap in both directions" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="Appointment" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.368" tests="20">
+    <testcase classname="Appointment request starts in REQUESTED with a trimmed reason" name="Appointment request starts in REQUESTED with a trimmed reason" time="0.014">
+    </testcase>
+    <testcase classname="Appointment request rejects an invalid reason" name="Appointment request rejects an invalid reason" time="0.001">
+    </testcase>
+    <testcase classname="Appointment request rejects an invalid reason" name="Appointment request rejects an invalid reason" time="0.001">
+    </testcase>
+    <testcase classname="Appointment request rejects an invalid reason" name="Appointment request rejects an invalid reason" time="0.002">
+    </testcase>
+    <testcase classname="Appointment workflow follows the happy path REQUESTED → CONFIRMED → CHECKED_IN → COMPLETED" name="Appointment workflow follows the happy path REQUESTED → CONFIRMED → CHECKED_IN → COMPLETED" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow rejects skipping steps" name="Appointment workflow rejects skipping steps" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow treats COMPLETED as terminal" name="Appointment workflow treats COMPLETED as terminal" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow treats CANCELLED as terminal" name="Appointment workflow treats CANCELLED as terminal" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow treats NO_SHOW as terminal" name="Appointment workflow treats NO_SHOW as terminal" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow exposes allowed transitions" name="Appointment workflow exposes allowed transitions" time="0.001">
+    </testcase>
+    <testcase classname="Appointment cancel (BR-04) lets a patient cancel exactly 24h before" name="Appointment cancel (BR-04) lets a patient cancel exactly 24h before" time="0.001">
+    </testcase>
+    <testcase classname="Appointment cancel (BR-04) refuses a patient cancellation with less than 24h notice" name="Appointment cancel (BR-04) refuses a patient cancellation with less than 24h notice" time="0.001">
+    </testcase>
+    <testcase classname="Appointment cancel (BR-04) lets RECEPTIONIST cancel at short notice" name="Appointment cancel (BR-04) lets RECEPTIONIST cancel at short notice" time="0">
+    </testcase>
+    <testcase classname="Appointment cancel (BR-04) lets DOCTOR cancel at short notice" name="Appointment cancel (BR-04) lets DOCTOR cancel at short notice" time="0.001">
+    </testcase>
+    <testcase classname="Appointment cancel (BR-04) lets ADMIN cancel at short notice" name="Appointment cancel (BR-04) lets ADMIN cancel at short notice" time="0">
+    </testcase>
+    <testcase classname="Appointment cancel (BR-04) requires a reason" name="Appointment cancel (BR-04) requires a reason" time="0.001">
+    </testcase>
+    <testcase classname="Appointment cancel (BR-04) cannot cancel a checked-in appointment" name="Appointment cancel (BR-04) cannot cancel a checked-in appointment" time="0">
+    </testcase>
+    <testcase classname="Appointment markNoShow (BR-09) refuses before the end of the slot" name="Appointment markNoShow (BR-09) refuses before the end of the slot" time="0">
+    </testcase>
+    <testcase classname="Appointment markNoShow (BR-09) accepts once the slot has ended" name="Appointment markNoShow (BR-09) accepts once the slot has ended" time="0.001">
+    </testcase>
+    <testcase classname="Appointment returns a snapshot that cannot mutate the entity" name="Appointment returns a snapshot that cannot mutate the entity" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="Patient" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.394" tests="10">
+    <testcase classname="Patient normalises its data on registration" name="Patient normalises its data on registration" time="0.014">
+    </testcase>
+    <testcase classname="Patient rejects a 7-digit national ID" name="Patient rejects a 7-digit national ID" time="0.002">
+    </testcase>
+    <testcase classname="Patient rejects a national ID with letters" name="Patient rejects a national ID with letters" time="0">
+    </testcase>
+    <testcase classname="Patient rejects an empty first name" name="Patient rejects an empty first name" time="0">
+    </testcase>
+    <testcase classname="Patient rejects a malformed email" name="Patient rejects a malformed email" time="0.001">
+    </testcase>
+    <testcase classname="Patient rejects a malformed phone" name="Patient rejects a malformed phone" time="0.001">
+    </testcase>
+    <testcase classname="Patient rejects a birth date in the future" name="Patient rejects a birth date in the future" time="0.001">
+    </testcase>
+    <testcase classname="Patient rejects a birth date before 1900" name="Patient rejects a birth date before 1900" time="0.001">
+    </testcase>
+    <testcase classname="Patient rejects an invalid birth date" name="Patient rejects an invalid birth date" time="0.001">
+    </testcase>
+    <testcase classname="Patient re-validates contact updates" name="Patient re-validates contact updates" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="UserAccount (SEC-01)" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.408" tests="3">
+    <testcase classname="UserAccount (SEC-01) locks for 15 minutes at the 5th failure" name="UserAccount (SEC-01) locks for 15 minutes at the 5th failure" time="0.017">
+    </testcase>
+    <testcase classname="UserAccount (SEC-01) clears the counter and lock on success" name="UserAccount (SEC-01) clears the counter and lock on success" time="0.002">
+    </testcase>
+    <testcase classname="TimeSlot.fromStored rehydrates any stored range but refuses an inverted one" name="TimeSlot.fromStored rehydrates any stored range but refuses an inverted one" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="SchedulingPolicy" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.487" tests="15">
+    <testcase classname="SchedulingPolicy accepts a valid slot when both agendas are free" name="SchedulingPolicy accepts a valid slot when both agendas are free" time="0.013">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a slot in the past" name="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a slot in the past" time="0.001">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a slot starting exactly now" name="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a slot starting exactly now" time="0.003">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a slot before opening (07:30 local)" name="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a slot before opening (07:30 local)" time="0.002">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) accepts the first slot of the day (08:00 local)" name="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) accepts the first slot of the day (08:00 local)" time="0.001">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) accepts a slot ending exactly at closing time" name="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) accepts a slot ending exactly at closing time" time="0">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a slot running past closing time" name="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a slot running past closing time" time="0.001">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a Sunday" name="SchedulingPolicy BR-03 future slot within opening hours (Mon-Sat 08:00-18:00 Tunis) rejects a Sunday" time="0.001">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-01 doctor double booking rejects an overlap with an active appointment of the doctor" name="SchedulingPolicy BR-01 doctor double booking rejects an overlap with an active appointment of the doctor" time="0.001">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-01 doctor double booking ignores a CANCELLED appointment in the same slot" name="SchedulingPolicy BR-01 doctor double booking ignores a CANCELLED appointment in the same slot" time="0">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-01 doctor double booking ignores a NO_SHOW appointment in the same slot" name="SchedulingPolicy BR-01 doctor double booking ignores a NO_SHOW appointment in the same slot" time="0">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-02 patient double booking rejects an overlap with the patient appointment at another doctor" name="SchedulingPolicy BR-02 patient double booking rejects an overlap with the patient appointment at another doctor" time="0.001">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-08 max 3 upcoming appointments per patient accepts a third upcoming appointment" name="SchedulingPolicy BR-08 max 3 upcoming appointments per patient accepts a third upcoming appointment" time="0.001">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-08 max 3 upcoming appointments per patient rejects a fourth upcoming appointment" name="SchedulingPolicy BR-08 max 3 upcoming appointments per patient rejects a fourth upcoming appointment" time="0">
+    </testcase>
+    <testcase classname="SchedulingPolicy BR-08 max 3 upcoming appointments per patient does not count cancelled appointments toward the quota" name="SchedulingPolicy BR-08 max 3 upcoming appointments per patient does not count cancelled appointments toward the quota" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="Prescription" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.551" tests="22">
+    <testcase classname="Prescription draftFor (BR-05) creates a draft bound to the appointment patient" name="Prescription draftFor (BR-05) creates a draft bound to the appointment patient" time="0.032">
+    </testcase>
+    <testcase classname="Prescription draftFor (BR-05) refuses an appointment in status CONFIRMED" name="Prescription draftFor (BR-05) refuses an appointment in status CONFIRMED" time="0.002">
+    </testcase>
+    <testcase classname="Prescription draftFor (BR-05) refuses an appointment in status CHECKED_IN" name="Prescription draftFor (BR-05) refuses an appointment in status CHECKED_IN" time="0">
+    </testcase>
+    <testcase classname="Prescription draftFor (BR-05) refuses an appointment in status CANCELLED" name="Prescription draftFor (BR-05) refuses an appointment in status CANCELLED" time="0.001">
+    </testcase>
+    <testcase classname="Prescription draftFor (BR-05) refuses a doctor who did not run the appointment" name="Prescription draftFor (BR-05) refuses a doctor who did not run the appointment" time="0.001">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) adds and removes items while in draft" name="Prescription items (BR-06) adds and removes items while in draft" time="0.002">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses a duplicate medication" name="Prescription items (BR-06) refuses a duplicate medication" time="0.001">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses more than 10 items" name="Prescription items (BR-06) refuses more than 10 items" time="0.001">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses quantity 0" name="Prescription items (BR-06) refuses quantity 0" time="0.001">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses quantity -1" name="Prescription items (BR-06) refuses quantity -1" time="0.001">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses quantity 1.5" name="Prescription items (BR-06) refuses quantity 1.5" time="0.001">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses empty dosage" name="Prescription items (BR-06) refuses empty dosage" time="0.001">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses zero duration" name="Prescription items (BR-06) refuses zero duration" time="0">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses duration over a year" name="Prescription items (BR-06) refuses duration over a year" time="0.001">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) refuses missing medication" name="Prescription items (BR-06) refuses missing medication" time="0">
+    </testcase>
+    <testcase classname="Prescription items (BR-06) does not leak internal state through the items getter" name="Prescription items (BR-06) does not leak internal state through the items getter" time="0">
+    </testcase>
+    <testcase classname="Prescription workflow signs, then dispenses" name="Prescription workflow signs, then dispenses" time="0.002">
+    </testcase>
+    <testcase classname="Prescription workflow refuses to sign an empty prescription" name="Prescription workflow refuses to sign an empty prescription" time="0.001">
+    </testcase>
+    <testcase classname="Prescription workflow freezes a signed prescription" name="Prescription workflow freezes a signed prescription" time="0.001">
+    </testcase>
+    <testcase classname="Prescription workflow cannot dispense a draft or cancel a dispensed prescription" name="Prescription workflow cannot dispense a draft or cancel a dispensed prescription" time="0.001">
+    </testcase>
+    <testcase classname="Prescription workflow can cancel a draft" name="Prescription workflow can cancel a draft" time="0">
+    </testcase>
+    <testcase classname="Prescription restores from persistence without sharing item references" name="Prescription restores from persistence without sharing item references" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="ChangePrescriptionStatusUseCase" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.578" tests="5">
+    <testcase classname="ChangePrescriptionStatusUseCase lets the front desk dispense a signed prescription" name="ChangePrescriptionStatusUseCase lets the front desk dispense a signed prescription" time="0.019">
+    </testcase>
+    <testcase classname="ChangePrescriptionStatusUseCase refuses to dispense a draft" name="ChangePrescriptionStatusUseCase refuses to dispense a draft" time="0.001">
+    </testcase>
+    <testcase classname="ChangePrescriptionStatusUseCase lets only the prescribing doctor cancel" name="ChangePrescriptionStatusUseCase lets only the prescribing doctor cancel" time="0.002">
+    </testcase>
+    <testcase classname="ChangePrescriptionStatusUseCase forbids a doctor from dispensing and returns NOT_FOUND for unknown ids" name="ChangePrescriptionStatusUseCase forbids a doctor from dispensing and returns NOT_FOUND for unknown ids" time="0.002">
+    </testcase>
+    <testcase classname="RemovePrescriptionItemUseCase removes a line from a draft, refuses on a signed one (BR-06)" name="RemovePrescriptionItemUseCase removes a line from a draft, refuses on a signed one (BR-06)" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite name="BookAppointmentUseCase" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.589" tests="12">
+    <testcase classname="BookAppointmentUseCase books a REQUESTED appointment, persists it and audits it" name="BookAppointmentUseCase books a REQUESTED appointment, persists it and audits it" time="0.026">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase lets a patient book for themselves" name="BookAppointmentUseCase lets a patient book for themselves" time="0.002">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase forbids a patient from booking for someone else" name="BookAppointmentUseCase forbids a patient from booking for someone else" time="0.002">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase forbids doctors from booking (front-desk responsibility)" name="BookAppointmentUseCase forbids doctors from booking (front-desk responsibility)" time="0.001">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase returns NOT_FOUND for an unknown patient" name="BookAppointmentUseCase returns NOT_FOUND for an unknown patient" time="0.002">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase returns NOT_FOUND for an unknown doctor" name="BookAppointmentUseCase returns NOT_FOUND for an unknown doctor" time="0.001">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase BR-01 rejects a slot already taken at this doctor" name="BookAppointmentUseCase BR-01 rejects a slot already taken at this doctor" time="0.001">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase BR-01 two consecutive bookings of the same slot: the second one fails" name="BookAppointmentUseCase BR-01 two consecutive bookings of the same slot: the second one fails" time="0.002">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase BR-02 rejects an overlapping appointment of the patient at another doctor" name="BookAppointmentUseCase BR-02 rejects an overlapping appointment of the patient at another doctor" time="0.002">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase BR-08 rejects a fourth upcoming appointment" name="BookAppointmentUseCase BR-08 rejects a fourth upcoming appointment" time="0.001">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase BR-03 rejects a slot outside opening hours" name="BookAppointmentUseCase BR-03 rejects a slot outside opening hours" time="0.001">
+    </testcase>
+    <testcase classname="BookAppointmentUseCase does not persist the appointment if the audit write fails" name="BookAppointmentUseCase does not persist the appointment if the audit write fails" time="0.03">
+    </testcase>
+  </testsuite>
+  <testsuite name="Appointment workflow use cases" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.61" tests="12">
+    <testcase classname="Appointment workflow use cases AdvanceAppointmentUseCase runs the full workflow with the right role at each step and audits every step" name="Appointment workflow use cases AdvanceAppointmentUseCase runs the full workflow with the right role at each step and audits every step" time="0.021">
+    </testcase>
+    <testcase classname="Appointment workflow use cases AdvanceAppointmentUseCase forbids a doctor confirming" name="Appointment workflow use cases AdvanceAppointmentUseCase forbids a doctor confirming" time="0.002">
+    </testcase>
+    <testcase classname="Appointment workflow use cases AdvanceAppointmentUseCase forbids a receptionist completing" name="Appointment workflow use cases AdvanceAppointmentUseCase forbids a receptionist completing" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow use cases AdvanceAppointmentUseCase forbids a patient checking in" name="Appointment workflow use cases AdvanceAppointmentUseCase forbids a patient checking in" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow use cases AdvanceAppointmentUseCase forbids another doctor completing" name="Appointment workflow use cases AdvanceAppointmentUseCase forbids another doctor completing" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow use cases AdvanceAppointmentUseCase surfaces illegal transitions from the domain" name="Appointment workflow use cases AdvanceAppointmentUseCase surfaces illegal transitions from the domain" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow use cases AdvanceAppointmentUseCase BR-09 uses the injected clock for no-shows" name="Appointment workflow use cases AdvanceAppointmentUseCase BR-09 uses the injected clock for no-shows" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow use cases AdvanceAppointmentUseCase returns NOT_FOUND for an unknown appointment" name="Appointment workflow use cases AdvanceAppointmentUseCase returns NOT_FOUND for an unknown appointment" time="0">
+    </testcase>
+    <testcase classname="Appointment workflow use cases CancelAppointmentUseCase lets a patient cancel their own appointment with enough notice" name="Appointment workflow use cases CancelAppointmentUseCase lets a patient cancel their own appointment with enough notice" time="0.002">
+    </testcase>
+    <testcase classname="Appointment workflow use cases CancelAppointmentUseCase forbids a patient from cancelling someone else&apos;s appointment" name="Appointment workflow use cases CancelAppointmentUseCase forbids a patient from cancelling someone else&apos;s appointment" time="0.001">
+    </testcase>
+    <testcase classname="Appointment workflow use cases CancelAppointmentUseCase forbids a doctor from cancelling a colleague appointment" name="Appointment workflow use cases CancelAppointmentUseCase forbids a doctor from cancelling a colleague appointment" time="0">
+    </testcase>
+    <testcase classname="Appointment workflow use cases CancelAppointmentUseCase BR-04 refuses a late patient cancellation but allows the receptionist" name="Appointment workflow use cases CancelAppointmentUseCase BR-04 refuses a late patient cancellation but allows the receptionist" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="LoginUseCase (SEC-01 lockout, uniform errors, audit)" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.609" tests="6">
+    <testcase classname="LoginUseCase (SEC-01 lockout, uniform errors, audit) returns a token and the user profile, case-insensitive on email" name="LoginUseCase (SEC-01 lockout, uniform errors, audit) returns a token and the user profile, case-insensitive on email" time="0.037">
+    </testcase>
+    <testcase classname="LoginUseCase (SEC-01 lockout, uniform errors, audit) gives the same error for unknown email and wrong password, and still hashes for unknown emails" name="LoginUseCase (SEC-01 lockout, uniform errors, audit) gives the same error for unknown email and wrong password, and still hashes for unknown emails" time="0.002">
+    </testcase>
+    <testcase classname="LoginUseCase (SEC-01 lockout, uniform errors, audit) locks the account after 5 failures, even with the right password, and keeps the audit" name="LoginUseCase (SEC-01 lockout, uniform errors, audit) locks the account after 5 failures, even with the right password, and keeps the audit" time="0.004">
+    </testcase>
+    <testcase classname="LoginUseCase (SEC-01 lockout, uniform errors, audit) unlocks automatically after 15 minutes" name="LoginUseCase (SEC-01 lockout, uniform errors, audit) unlocks automatically after 15 minutes" time="0.002">
+    </testcase>
+    <testcase classname="LoginUseCase (SEC-01 lockout, uniform errors, audit) refuses a deactivated account" name="LoginUseCase (SEC-01 lockout, uniform errors, audit) refuses a deactivated account" time="0.001">
+    </testcase>
+    <testcase classname="LoginUseCase (SEC-01 lockout, uniform errors, audit) resets the failure counter after a success" name="LoginUseCase (SEC-01 lockout, uniform errors, audit) resets the failure counter after a success" time="0.001">
+    </testcase>
+  </testsuite>
+  <testsuite name="GetMedicalRecordUseCase (SEC-02 least privilege)" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.594" tests="15">
+    <testcase classname="GetMedicalRecordUseCase (SEC-02 least privilege) lets a treating doctor read the full record and audits the access" name="GetMedicalRecordUseCase (SEC-02 least privilege) lets a treating doctor read the full record and audits the access" time="0.016">
+    </testcase>
+    <testcase classname="GetMedicalRecordUseCase (SEC-02 least privilege) refuses a doctor without a care relationship" name="GetMedicalRecordUseCase (SEC-02 least privilege) refuses a doctor without a care relationship" time="0.001">
+    </testcase>
+    <testcase classname="GetMedicalRecordUseCase (SEC-02 least privilege) refuses the receptionist" name="GetMedicalRecordUseCase (SEC-02 least privilege) refuses the receptionist" time="0.001">
+    </testcase>
+    <testcase classname="GetMedicalRecordUseCase (SEC-02 least privilege) refuses the admin" name="GetMedicalRecordUseCase (SEC-02 least privilege) refuses the admin" time="0">
+    </testcase>
+    <testcase classname="GetMedicalRecordUseCase (SEC-02 least privilege) shows a patient only signed/dispensed prescriptions of their own record" name="GetMedicalRecordUseCase (SEC-02 least privilege) shows a patient only signed/dispensed prescriptions of their own record" time="0.001">
+    </testcase>
+    <testcase classname="GetMedicalRecordUseCase (SEC-02 least privilege) returns NOT_FOUND for an unknown patient" name="GetMedicalRecordUseCase (SEC-02 least privilege) returns NOT_FOUND for an unknown patient" time="0.001">
+    </testcase>
+    <testcase classname="AddConsultationNoteUseCase (BR-10) stores a trimmed note for a checked-in appointment and audits it" name="AddConsultationNoteUseCase (BR-10) stores a trimmed note for a checked-in appointment and audits it" time="0.003">
+    </testcase>
+    <testcase classname="AddConsultationNoteUseCase (BR-10) refuses a note on a REQUESTED appointment" name="AddConsultationNoteUseCase (BR-10) refuses a note on a REQUESTED appointment" time="0.001">
+    </testcase>
+    <testcase classname="AddConsultationNoteUseCase (BR-10) refuses a note on a CONFIRMED appointment" name="AddConsultationNoteUseCase (BR-10) refuses a note on a CONFIRMED appointment" time="0.001">
+    </testcase>
+    <testcase classname="AddConsultationNoteUseCase (BR-10) refuses a note on a CANCELLED appointment" name="AddConsultationNoteUseCase (BR-10) refuses a note on a CANCELLED appointment" time="0.001">
+    </testcase>
+    <testcase classname="AddConsultationNoteUseCase (BR-10) refuses a colleague&apos;s appointment, a non-doctor and an empty note" name="AddConsultationNoteUseCase (BR-10) refuses a colleague&apos;s appointment, a non-doctor and an empty note" time="0.001">
+    </testcase>
+    <testcase classname="UpdatePatientContactUseCase updates contact details (patient on own record) and audits" name="UpdatePatientContactUseCase updates contact details (patient on own record) and audits" time="0.002">
+    </testcase>
+    <testcase classname="UpdatePatientContactUseCase keeps the same email without conflict" name="UpdatePatientContactUseCase keeps the same email without conflict" time="0.001">
+    </testcase>
+    <testcase classname="UpdatePatientContactUseCase BR-07 refuses another patient&apos;s email" name="UpdatePatientContactUseCase BR-07 refuses another patient&apos;s email" time="0.001">
+    </testcase>
+    <testcase classname="UpdatePatientContactUseCase refuses a patient editing someone else, and doctors" name="UpdatePatientContactUseCase refuses a patient editing someone else, and doctors" time="0">
+    </testcase>
+  </testsuite>
+  <testsuite name="Prescription use cases" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.674" tests="9">
+    <testcase classname="Prescription use cases drafts, fills and signs a prescription, auditing draft and signature" name="Prescription use cases drafts, fills and signs a prescription, auditing draft and signature" time="0.015">
+    </testcase>
+    <testcase classname="Prescription use cases forbids a receptionist from drafting" name="Prescription use cases forbids a receptionist from drafting" time="0.001">
+    </testcase>
+    <testcase classname="Prescription use cases forbids a admin from drafting" name="Prescription use cases forbids a admin from drafting" time="0.001">
+    </testcase>
+    <testcase classname="Prescription use cases forbids a patient from drafting" name="Prescription use cases forbids a patient from drafting" time="0">
+    </testcase>
+    <testcase classname="Prescription use cases BR-05 refuses a doctor who did not run the appointment" name="Prescription use cases BR-05 refuses a doctor who did not run the appointment" time="0.001">
+    </testcase>
+    <testcase classname="Prescription use cases forbids another doctor from editing or signing" name="Prescription use cases forbids another doctor from editing or signing" time="0">
+    </testcase>
+    <testcase classname="Prescription use cases returns NOT_FOUND for an unknown medication" name="Prescription use cases returns NOT_FOUND for an unknown medication" time="0">
+    </testcase>
+    <testcase classname="Prescription use cases BR-06 keeps a signed prescription frozen in storage" name="Prescription use cases BR-06 keeps a signed prescription frozen in storage" time="0.001">
+    </testcase>
+    <testcase classname="Prescription use cases BR-06 refuses to sign an empty prescription and leaves it in DRAFT" name="Prescription use cases BR-06 refuses to sign an empty prescription and leaves it in DRAFT" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite name="RegisterPatientUseCase" errors="0" failures="0" skipped="0" timestamp="2026-11-26T16:54:02" time="11.683" tests="6">
+    <testcase classname="RegisterPatientUseCase registers a patient and writes an audit entry" name="RegisterPatientUseCase registers a patient and writes an audit entry" time="0.014">
+    </testcase>
+    <testcase classname="RegisterPatientUseCase BR-07 rejects a duplicate national ID" name="RegisterPatientUseCase BR-07 rejects a duplicate national ID" time="0.001">
+    </testcase>
+    <testcase classname="RegisterPatientUseCase BR-07 rejects a duplicate email, case-insensitively" name="RegisterPatientUseCase BR-07 rejects a duplicate email, case-insensitively" time="0.001">
+    </testcase>
+    <testcase classname="RegisterPatientUseCase forbids a doctor from registering patients" name="RegisterPatientUseCase forbids a doctor from registering patients" time="0.002">
+    </testcase>
+    <testcase classname="RegisterPatientUseCase forbids a patient from registering patients" name="RegisterPatientUseCase forbids a patient from registering patients" time="0">
+    </testcase>
+    <testcase classname="RegisterPatientUseCase rolls back the patient if the audit write fails" name="RegisterPatientUseCase rolls back the patient if the audit write fails" time="0.016">
+    </testcase>
+  </testsuite>
+</testsuites>
